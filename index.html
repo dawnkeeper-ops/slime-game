@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>起泡胶小游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 左侧游戏区域 -->
+        <div class="game-area">
+            <canvas id="gameCanvas"></canvas>
+            <div class="canvas-hint">
+                🖱️ 拖拽拉伸 | 点击挤压 | 双击戳破 | 滚轮调整粘度
+            </div>
+        </div>
+
+        <!-- 右侧控制面板 -->
+        <div class="control-panel">
+            <h2>🎨 控制面板</h2>
+            
+            <!-- 颜色选择 -->
+            <div class="control-group">
+                <label>起泡胶颜色</label>
+                <div class="color-presets">
+                    <button class="color-btn" data-color="#FF6B9D" style="background: #FF6B9D;"></button>
+                    <button class="color-btn" data-color="#9D4EDD" style="background: #9D4EDD;"></button>
+                    <button class="color-btn" data-color="#00D4AA" style="background: #00D4AA;"></button>
+                    <button class="color-btn" data-color="#FFB347" style="background: #FFB347;"></button>
+                    <button class="color-btn" data-color="#87CEEB" style="background: #87CEEB;"></button>
+                    <button class="color-btn" data-color="#DDA0DD" style="background: #DDA0DD;"></button>
+                </div>
+                <div class="custom-color">
+                    <input type="color" id="customColor" value="#FF6B9D">
+                    <span>自定义颜色</span>
+                </div>
+            </div>
+
+            <!-- 装饰物 -->
+            <div class="control-group">
+                <label>添加装饰物</label>
+                <div class="decor-buttons">
+                    <button id="addGlitter" class="decor-btn glitter-btn">
+                        ✨ 添加闪粉
+                    </button>
+                    <button id="addBeads" class="decor-btn beads-btn">
+                        🔮 添加小珠子
+                    </button>
+                </div>
+            </div>
+
+            <!-- 粘度控制 -->
+            <div class="control-group">
+                <label>粘度: <span id="viscosityValue">0.5</span></label>
+                <input type="range" id="viscosity" min="0.1" max="0.9" step="0.1" value="0.5">
+            </div>
+
+            <!-- 重置按钮 -->
+            <div class="control-group">
+                <button id="resetBtn" class="reset-btn">🔄 重置起泡胶</button>
+            </div>
+
+            <!-- 装饰物统计 -->
+            <div class="stats">
+                <span>闪粉: <strong id="glitterCount">0</strong></span>
+                <span>珠子: <strong id="beadCount">0</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
